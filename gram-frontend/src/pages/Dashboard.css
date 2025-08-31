@@ -1,0 +1,90 @@
+:root {
+  --green: #2d5016;
+  --green-600: #276112;
+  --amber: #f39c12;
+  --blue: #3498db;
+  --teal: #27ae60;
+  --red: #e74c3c;
+  --card-border: #e9ecef;
+  --muted: #666;
+}
+
+/* Complaints list */
+.complaints-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.complaints-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--card-border);
+  background: #f8f9fa;
+}
+
+.complaint-card {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--card-border);
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.complaint-card:hover {
+  background: #f8f9fa;
+}
+
+.badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.status-badge,
+.urgency-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Consistent status colors */
+.status-badge.pending { background: var(--amber); }
+.status-badge.inprogress { background: var(--blue); }
+.status-badge.resolved { background: var(--teal); }
+
+/* Consistent urgency colors */
+.urgency-badge.low { background: var(--teal); }
+.urgency-badge.medium { background: var(--amber); }
+.urgency-badge.high { background: var(--red); }
+
+.timestamp { color: #999; font-size: 0.8rem; }
+
+/* Action buttons - consistent look */
+.action-btn {
+  padding: 0.55rem 1rem;
+  background-color: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+.action-btn:hover { background-color: var(--green-600); }
+.action-btn:active { transform: translateY(1px); }
+
+.action-btn.secondary {
+  background-color: #6c757d;
+}
+.action-btn.secondary:hover { background-color: #5c636a; }
+
+.view-btn {
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+.view-btn:hover { background: var(--green-600); }

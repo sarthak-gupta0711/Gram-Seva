@@ -35,6 +35,11 @@ const authRoute = require("./routes/auth");
 app.use("/api/complaints", complaintsRoute);
 app.use("/api/auth", authRoute);
 
+// Health check
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, env: process.env.NODE_ENV || 'development' });
+});
+
 // Start Server
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);

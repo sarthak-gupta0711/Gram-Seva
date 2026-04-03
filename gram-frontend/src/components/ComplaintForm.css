@@ -4,49 +4,219 @@
   --green-700: #1f4a10;
   --white: #ffffff;
   --shadow: rgba(0, 0, 0, 0.15);
+  --border-color: #e0e0e0;
+  --focus-color: #667eea;
 }
 
+/* Form Container */
+.complaint-form-container {
+  background: white;
+  border-radius: 12px;
+  padding: clamp(1rem, 5vw, 2rem);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  max-width: 700px;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+}
+
+.complaint-form-container:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: clamp(1rem, 3vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.form-group small {
+  color: #999;
+  font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+  margin-top: 0.25rem;
+}
+
+/* Input & Textarea Styles */
+.form-control {
+  width: 100%;
+  padding: clamp(0.75rem, 2vw, 0.85rem) clamp(0.75rem, 2vw, 1rem);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  font-family: inherit;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: white;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--focus-color);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.form-control:hover:not(:focus) {
+  border-color: #999;
+}
+
+.form-control:placeholder-shown {
+  color: #999;
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: clamp(100px, 20vh, 200px);
+  max-height: 400px;
+}
+
+/* Select */
+select.form-control {
+  cursor: pointer;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E") no-repeat right 10px center;
+  padding-right: 2.5rem;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* File Upload */
+.file-input-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.form-control[type="file"] {
+  cursor: pointer;
+  padding: clamp(0.8rem, 2vw, 1rem);
+}
+
+.file-input-wrapper::after {
+  content: "Choose file...";
+  position: absolute;
+  left: clamp(0.75rem, 2vw, 1rem);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #999;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+.form-control[type="file"]::-webkit-file-upload-button {
+  background: var(--green);
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control[type="file"]::-webkit-file-upload-button:hover {
+  background: var(--green-600);
+  transform: translateY(-1px);
+}
+
+/* Error Messages */
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #c33;
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.field-error {
+  border-color: #c33 !important;
+  box-shadow: 0 0 0 3px rgba(204, 51, 51, 0.1) !important;
+}
+
+/* Success Messages */
+.success-message {
+  background: #efe;
+  color: #3a3;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #3a3;
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+  animation: slideDown 0.3s ease;
+}
+
+/* Submit Button */
 .submit-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.85rem 1.25rem;
-  margin-top: 0.75rem;
-  background: var(--green);
+  padding: clamp(0.8rem, 2vw, 0.85rem) clamp(1rem, 3vw, 1.25rem);
+  margin-top: clamp(0.5rem, 2vw, 0.75rem);
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-600) 100%);
   color: var(--white);
-  border: none;
+  border: 2px solid var(--green);
   border-radius: 10px;
   font-weight: 700;
   letter-spacing: 0.2px;
   cursor: pointer;
+  font-size: clamp(0.9rem, 2vw, 1rem);
   box-shadow: 0 6px 14px var(--shadow);
-  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.submit-btn:hover {
-  background: var(--green-600);
-  box-shadow: 0 8px 18px var(--shadow);
+.submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--green-600) 0%, var(--green-700) 100%);
+  box-shadow: 0 8px 20px rgba(45, 80, 22, 0.35);
+  transform: translateY(-2px);
 }
 
-.submit-btn:active {
-  transform: translateY(1px);
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0px) scale(0.98);
+  box-shadow: 0 4px 10px var(--shadow);
 }
 
 .submit-btn:disabled,
 .submit-btn[disabled] {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
   box-shadow: none;
+  transform: none;
 }
 
-/* Optional: small spinner space for submitting state text */
+/* Loading Spinner */
+.submit-btn.loading {
+  position: relative;
+  color: transparent;
+}
+
 .submit-btn.loading::before {
   content: "";
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255,255,255,0.5);
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
   border-top-color: #fff;
   border-radius: 50%;
   display: inline-block;
@@ -55,4 +225,46 @@
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .complaint-form-container {
+    padding: 1.5rem 1rem;
+    border-radius: 10px;
+  }
+  
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  
+  .submit-btn {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .complaint-form-container {
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  .form-group label {
+    font-size: 0.95rem;
+  }
+  
+  .form-control {
+    padding: 0.7rem 0.85rem;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  textarea.form-control {
+    min-height: 100px;
+  }
+  
+  .submit-btn {
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 0.8rem 1rem;
+  }
 }
